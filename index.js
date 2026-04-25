@@ -176,11 +176,14 @@ app.get('/receive', (req, res) => {
 
   const queue = room.queue[deviceId]
   if (!queue || queue.length === 0) {
-    return res.json({ audio: null })
+    // Return peer count so client knows if someone else is in the room
+    const peerCount = room.devices.size - 1
+    return res.json({ audio: null, peerCount })
   }
 
   const audio = queue.shift()  // FIFO — take the oldest clip
-  res.json({ audio })
+  const peerCount = room.devices.size - 1
+  res.json({ audio, peerCount })
 })
 
 // ── Start server ──────────────────────────────────────────────────────────
